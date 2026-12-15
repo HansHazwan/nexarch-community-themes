@@ -1,0 +1,70 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f8f6;
+  color: #222;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.profile {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 70px 28px;
+}
+
+.brand {
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.identity {
+  margin: 100px 0 80px;
+}
+
+.identity h1 {
+  font-size: clamp(38px, 7vw, 64px);
+  margin: 0 0 16px;
+}
+
+.identity p {
+  color: #777;
+  line-height: 1.7;
+}
+
+section h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 50px;
+}
+
+.links a {
+  padding: 12px 18px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  color: #333;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.links a:hover {
+  background: #222;
+  color: white;
+}
+
+footer {
+  margin-top: 100px;
+  color: #aaa;
+  font-size: 12px;
+}
