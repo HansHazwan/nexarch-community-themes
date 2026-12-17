@@ -1,5 +1,3 @@
-const ALLOWED_PARENT_ORIGIN = "http://localhost:5173";
-
 function createLinks(containerId, profiles, nameField) {
   const container = document.getElementById(containerId);
   container.replaceChildren();
@@ -60,9 +58,6 @@ function renderProfile(profile) {
 
 window.addEventListener("message", (event) => {
   if (event.source !== window.parent) return;
-
-  if (event.origin !== ALLOWED_PARENT_ORIGIN) return;
-
   if (event.data?.type !== "PROFILE_DATA") return;
 
   renderProfile(event.data.payload);
