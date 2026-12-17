@@ -1,5 +1,7 @@
 function createLinks(containerId, profiles, nameField) {
   const container = document.getElementById(containerId);
+  if (!container) return;
+
   container.replaceChildren();
 
   if (!Array.isArray(profiles)) return;
@@ -7,7 +9,12 @@ function createLinks(containerId, profiles, nameField) {
   profiles.forEach((item) => {
     if (!item || typeof item !== "object") return;
 
-    const url = item.profileUrl;
+    const url =
+      item.profileUrl ||
+      item.url ||
+      (item.baseUrl && item.username
+        ? `${item.baseUrl}${item.username}`
+        : "");
 
     if (typeof url !== "string") return;
 
@@ -37,11 +44,20 @@ function createLinks(containerId, profiles, nameField) {
 }
 
 function renderProfile(profile) {
-  document.getElementById("username").textContent =
-    profile.username || "Anonymous";
+  const username = document.getElementById("username");
+  const description = document.getElementById("description");
 
-  document.getElementById("description").textContent =
-    profile.description || "";
+  if (username) {
+    username.textContent = profile.username || "Anonymous";
+  }
+
+  if (description) {
+    description.textContent =
+      profile.description ||
+      profile.phoneNumber ||
+      profile.email ||
+      "";
+  }
 
   createLinks(
     "social-links",
@@ -62,3 +78,5 @@ window.addEventListener("message", (event) => {
 
   renderProfile(event.data.payload);
 });
+
+window.parent.postMessage({ type: "THEME_READY" }, "*");
