@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minimal Theme</title>
+  <title>Minimalist Theme</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -12,19 +12,24 @@
       <span class="brand">NEXARCH</span>
     </header>
 
-    <section class="identity">
-      <h1 id="username">Username</h1>
-      <p id="description"></p>
+    <section id="identity" class="identity" hidden>
+      <p class="eyebrow">PROFILE</p>
+      <h1 id="username"></h1>
     </section>
 
-    <section>
+    <section id="contact-section" class="content-section" hidden>
+      <h2>Contact</h2>
+      <dl id="contact-details" class="details"></dl>
+    </section>
+
+    <section id="social-section" class="content-section" hidden>
       <h2>Social Media</h2>
-      <div id="social-links" class="links"></div>
+      <div id="social-profiles" class="entries"></div>
     </section>
 
-    <section>
+    <section id="game-section" class="content-section" hidden>
       <h2>Games</h2>
-      <div id="game-profiles" class="links"></div>
+      <div id="game-profiles" class="entries"></div>
     </section>
 
     <footer>Powered by Nexarch</footer>

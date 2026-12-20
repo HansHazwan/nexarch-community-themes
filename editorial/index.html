@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Theme</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="Nexarch home">NEXARCH<span> / PROFILE</span></a>
+      <span class="edition">COMMUNITY EDITION</span>
+    </header>
+
+    <section id="identity" class="intro" hidden>
+      <p class="kicker">A PERSONAL INDEX</p>
+      <h1 id="username"></h1>
+      <span class="intro-rule" aria-hidden="true"></span>
+    </section>
+
+    <div class="layout">
+      <div class="main-column">
+        <section id="social-section" class="story-section" hidden>
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <h2>Across the web</h2>
+          </div>
+          <div id="social-profiles" class="story-list"></div>
+        </section>
+
+        <section id="game-section" class="story-section games" hidden>
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <h2>In play</h2>
+          </div>
+          <div id="game-profiles" class="story-list"></div>
+        </section>
+      </div>
+
+      <aside id="contact-section" class="sidebar" hidden>
+        <p class="sidebar-label">CONTACT &amp; DETAILS</p>
+        <dl id="contact-details" class="contact-list"></dl>
+        <p class="sidebar-note">A Nexarch community profile</p>
+      </aside>
+    </div>
+
+    <footer>
+      <span>NEXARCH COMMUNITY</span>
+      <span>PROFILE / <span id="footer-name">—</span></span>
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
