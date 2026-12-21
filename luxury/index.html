@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Luxury Theme</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="folio">
+    <header class="masthead">
+      <span class="monogram" aria-hidden="true">N</span>
+      <span class="wordmark">NEXARCH <i>COMMUNITY</i></span>
+      <span class="folio-number">MEMBER PROFILE&nbsp; / &nbsp;01</span>
+    </header>
+
+    <section id="identity" class="portrait" data-show-if="userProfile.username" hidden>
+      <div class="portrait-rule" aria-hidden="true"></div>
+      <p class="overline">A PERSONAL PROFILE</p>
+      <h1 id="username"></h1>
+      <p class="portrait-note">An identity in the Nexarch community</p>
+      <div class="seal" aria-hidden="true"><span>N</span><small>EST.</small></div>
+    </section>
+
+    <div class="profile-record">
+      <section id="contact-section" class="record-section contact-section" data-show-if="userProfile.email,userProfile.phoneNumber" hidden>
+        <div class="section-title"><span>01</span><h2>Contact</h2></div>
+        <dl id="contact-details" class="record-details">
+          <div class="record-field" data-field-row hidden><dt>Email</dt><dd id="email"></dd></div>
+          <div class="record-field" data-field-row hidden><dt>Phone</dt><dd id="phoneNumber"></dd></div>
+        </dl>
+      </section>
+
+      <section id="social-section" class="record-section" data-show-if="socialMediaProfiles" hidden>
+        <div class="section-title"><span>02</span><h2>Social presence</h2></div>
+        <div id="social-profiles" class="record-entries" data-repeat="socialMediaProfiles">
+          <template>
+            <article class="record-entry">
+              <dl class="entry-details">
+                <div class="record-field" data-field-row hidden><dt>Username</dt><dd id="username"></dd></div>
+                <div class="record-field" data-field-row hidden><dt>Description</dt><dd id="description"></dd></div>
+                <div class="record-field" data-field-row hidden><dt>Profile ID</dt><dd id="profileId"></dd></div>
+                <div class="record-field" data-field-row hidden><dt>Social media ID</dt><dd id="registeredSocialMediaId"></dd></div>
+              </dl>
+            </article>
+          </template>
+        </div>
+      </section>
+
+      <section id="game-section" class="record-section" data-show-if="gameProfiles" hidden>
+        <div class="section-title"><span>03</span><h2>Gaming profiles</h2></div>
+        <div id="game-profiles" class="record-entries" data-repeat="gameProfiles">
+          <template>
+            <article class="record-entry">
+              <dl class="entry-details">
+                <div class="record-field" data-field-row hidden><dt>Game</dt><dd id="gameName"></dd></div>
+                <div class="record-field" data-field-row hidden><dt>Game ID</dt><dd id="gameId"></dd></div>
+                <div class="record-field" data-field-row hidden><dt>Profile ID</dt><dd id="profileId"></dd></div>
+                <div class="record-field" data-field-row hidden><dt>Profile URL</dt><dd id="url"></dd></div>
+              </dl>
+            </article>
+          </template>
+        </div>
+      </section>
+    </div>
+
+    <footer><span>PRIVATE BY DESIGN. CONNECTED BY COMMUNITY.</span><span>NEXARCH&nbsp; ◆</span></footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --black: #11100e;
+  --panel: #191714;
+  --ivory: #eee8d9;
+  --muted: #aaa18e;
+  --gold: #c9aa69;
+  --rule: #504630;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--black);
+  color: var(--ivory);
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.folio {
+  width: min(100% - 56px, 940px);
+  margin: 0 auto;
+  padding: 30px 0 26px;
+}
+
+.masthead,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.masthead {
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.monogram {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 20px;
+  font-style: italic;
+}
+
+.wordmark,
+.folio-number,
+footer,
+.overline,
+.section-title > span,
+.record-field dt {
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.wordmark {
+  margin-right: auto;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.wordmark i {
+  margin-left: 7px;
+  color: var(--gold);
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.folio-number {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.portrait {
+  position: relative;
+  min-height: 330px;
+  padding: clamp(74px, 12vw, 120px) 8% 62px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.portrait-rule {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.overline {
+  margin: 0 0 18px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+}
+
+.portrait h1 {
+  max-width: 82%;
+  margin: 0;
+  color: var(--ivory);
+  font-size: clamp(48px, 9vw, 88px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.portrait-note {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.seal {
+  position: absolute;
+  right: 8%;
+  bottom: 56px;
+  display: grid;
+  width: 74px;
+  height: 74px;
+  align-content: center;
+  justify-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.seal span {
+  font-size: 30px;
+  font-style: italic;
+  line-height: 1;
+}
+
+.seal small {
+  margin-top: 3px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 6px;
+  letter-spacing: 2px;
+}
+
+.profile-record {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(30px, 7vw, 76px);
+}
+
+.record-section {
+  min-width: 0;
+  padding: 32px 0 30px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-section {
+  grid-column: 1 / -1;
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-title > span {
+  color: var(--gold);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.record-details,
+.entry-details {
+  display: grid;
+  gap: 17px;
+  margin: 0;
+}
+
+.record-details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 38px;
+}
+
+.record-entries {
+  display: grid;
+  gap: 0;
+}
+
+.record-entry {
+  padding: 18px 0;
+  border-top: 1px solid #39352c;
+}
+
+.record-entry:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.record-field dt {
+  margin-bottom: 5px;
+  color: var(--gold);
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+.record-field dd {
+  margin: 0;
+  color: var(--ivory);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.record-field a {
+  color: inherit;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+}
+
+.record-field a:hover,
+.record-field a:focus-visible {
+  color: var(--gold);
+}
+
+footer {
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+footer span:last-child {
+  color: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .folio {
+    width: calc(100% - 36px);
+    padding-top: 20px;
+  }
+
+  .folio-number {
+    max-width: 112px;
+    text-align: right;
+  }
+
+  .profile-record {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-section {
+    grid-column: auto;
+  }
+
+  .record-details {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    min-height: 290px;
+    padding-left: 0;
+  }
+
+  .portrait-rule {
+    left: 0;
+  }
+
+  .seal {
+    right: 2px;
+    bottom: 30px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .seal span {
+    font-size: 23px;
+  }
+
+  .portrait h1 {
+    max-width: calc(100% - 34px);
+  }
+}
+
+@media (max-width: 400px) {
+  .wordmark i {
+    display: block;
+    margin: 4px 0 0;
+  }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

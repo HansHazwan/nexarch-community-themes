@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Cyberpunk Theme</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="terminal">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Nexarch profile">NX<span>/</span>ARCH</a>
+      <span class="system-status"><i aria-hidden="true"></i> PROFILE NODE / ACTIVE</span>
+      <span class="edition">COMMUNITY NETWORK</span>
+    </header>
+
+    <section id="identity" class="hero" data-show-if="userProfile.username" hidden>
+      <div class="hero-meta"><span>USER RECORD</span><span>01 — PUBLIC</span></div>
+      <h1 id="username"></h1>
+      <p class="hero-caption">Connected identity<span class="cursor" aria-hidden="true">_</span></p>
+      <span class="hero-mark" aria-hidden="true">NX</span>
+    </section>
+
+    <div class="dashboard">
+      <section id="contact-section" class="panel contact-panel" data-show-if="userProfile.email,userProfile.phoneNumber" hidden>
+        <div class="panel-heading"><span class="signal" aria-hidden="true"></span><h2>Direct link</h2><span class="panel-code">01</span></div>
+        <dl id="contact-details" class="data-grid">
+          <div class="data-field" data-field-row hidden><dt>Email</dt><dd id="email"></dd></div>
+          <div class="data-field" data-field-row hidden><dt>Phone</dt><dd id="phoneNumber"></dd></div>
+        </dl>
+      </section>
+
+      <section id="social-section" class="panel social-panel" data-show-if="socialMediaProfiles" hidden>
+        <div class="panel-heading"><span class="signal" aria-hidden="true"></span><h2>Network identities</h2><span class="panel-code">02</span></div>
+        <div id="social-profiles" class="profile-grid" data-repeat="socialMediaProfiles">
+          <template>
+            <article class="identity-card">
+              <dl class="card-data">
+                <div class="data-field" data-field-row hidden><dt>Username</dt><dd id="username"></dd></div>
+                <div class="data-field" data-field-row hidden><dt>Description</dt><dd id="description"></dd></div>
+                <div class="data-field" data-field-row hidden><dt>Profile ID</dt><dd id="profileId"></dd></div>
+                <div class="data-field" data-field-row hidden><dt>Social media ID</dt><dd id="registeredSocialMediaId"></dd></div>
+              </dl>
+            </article>
+          </template>
+        </div>
+      </section>
+
+      <section id="game-section" class="panel game-panel" data-show-if="gameProfiles" hidden>
+        <div class="panel-heading"><span class="signal" aria-hidden="true"></span><h2>Game worlds</h2><span class="panel-code">03</span></div>
+        <div id="game-profiles" class="profile-grid" data-repeat="gameProfiles">
+          <template>
+            <article class="identity-card">
+              <dl class="card-data">
+                <div class="data-field" data-field-row hidden><dt>Game</dt><dd id="gameName"></dd></div>
+                <div class="data-field" data-field-row hidden><dt>Game ID</dt><dd id="gameId"></dd></div>
+                <div class="data-field" data-field-row hidden><dt>Profile ID</dt><dd id="profileId"></dd></div>
+                <div class="data-field" data-field-row hidden><dt>Profile URL</dt><dd id="url"></dd></div>
+              </dl>
+            </article>
+          </template>
+        </div>
+      </section>
+    </div>
+
+    <footer><span>NEXARCH / IDENTITY SYSTEM</span><span>END OF RECORD <b aria-hidden="true">◆</b></span></footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
