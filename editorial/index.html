@@ -13,7 +13,7 @@
       <span class="edition">COMMUNITY EDITION</span>
     </header>
 
-    <section id="identity" class="intro" hidden>
+    <section id="identity" class="intro" data-show-if="userProfile.username" hidden>
       <p class="kicker">A PERSONAL INDEX</p>
       <h1 id="username"></h1>
       <span class="intro-rule" aria-hidden="true"></span>
@@ -21,33 +21,60 @@
 
     <div class="layout">
       <div class="main-column">
-        <section id="social-section" class="story-section" hidden>
+        <section id="social-section" class="story-section" data-show-if="socialMediaProfiles" hidden>
           <div class="section-heading">
             <span class="section-number">01</span>
             <h2>Across the web</h2>
           </div>
-          <div id="social-profiles" class="story-list"></div>
+          <div id="social-profiles" class="story-list" data-repeat="socialMediaProfiles">
+            <template>
+              <article class="story-entry">
+                <span class="entry-index" data-index></span>
+                <dl class="entry-details">
+                  <div class="field" data-field-row hidden><dt>Username</dt><dd id="username"></dd></div>
+                  <div class="field" data-field-row hidden><dt>Description</dt><dd id="description"></dd></div>
+                  <div class="field" data-field-row hidden><dt>Profile ID</dt><dd id="profileId"></dd></div>
+                  <div class="field" data-field-row hidden><dt>Social media ID</dt><dd id="registeredSocialMediaId"></dd></div>
+                </dl>
+              </article>
+            </template>
+          </div>
         </section>
 
-        <section id="game-section" class="story-section games" hidden>
+        <section id="game-section" class="story-section games" data-show-if="gameProfiles" hidden>
           <div class="section-heading">
             <span class="section-number">02</span>
             <h2>In play</h2>
           </div>
-          <div id="game-profiles" class="story-list"></div>
+          <div id="game-profiles" class="story-list" data-repeat="gameProfiles">
+            <template>
+              <article class="story-entry">
+                <span class="entry-index" data-index></span>
+                <dl class="entry-details">
+                  <div class="field" data-field-row hidden><dt>Game</dt><dd id="gameName"></dd></div>
+                  <div class="field" data-field-row hidden><dt>Game ID</dt><dd id="gameId"></dd></div>
+                  <div class="field" data-field-row hidden><dt>Profile ID</dt><dd id="profileId"></dd></div>
+                  <div class="field" data-field-row hidden><dt>Profile URL</dt><dd id="url"></dd></div>
+                </dl>
+              </article>
+            </template>
+          </div>
         </section>
       </div>
 
-      <aside id="contact-section" class="sidebar" hidden>
+      <aside id="contact-section" class="sidebar" data-show-if="userProfile.email,userProfile.phoneNumber" hidden>
         <p class="sidebar-label">CONTACT &amp; DETAILS</p>
-        <dl id="contact-details" class="contact-list"></dl>
+        <dl id="contact-details" class="contact-list">
+          <div class="field" data-field-row hidden><dt>Email</dt><dd id="email"></dd></div>
+          <div class="field" data-field-row hidden><dt>Phone</dt><dd id="phoneNumber"></dd></div>
+        </dl>
         <p class="sidebar-note">A Nexarch community profile</p>
       </aside>
     </div>
 
     <footer>
       <span>NEXARCH COMMUNITY</span>
-      <span>PROFILE / <span id="footer-name">—</span></span>
+      <span>PROFILE / <span id="footer-name" data-bind="userProfile.username">—</span></span>
     </footer>
   </main>
   <script src="./app.js"></script>

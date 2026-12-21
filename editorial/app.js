@@ -1,121 +1,114 @@
-function text(value) {
-  return typeof value === "string" ? value.trim() : "";
-}
-
-function addField(list, label, value, linkValue) {
-  const content = text(value);
-  if (!content) return false;
-
-  const item = document.createElement("div");
-  item.className = "field";
-  const term = document.createElement("dt");
-  term.textContent = label;
-  const description = document.createElement("dd");
-  if (linkValue) {
-    const link = document.createElement("a");
-    link.href = linkValue;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = content;
-    description.appendChild(link);
-  } else {
-    description.textContent = content;
-  }
-  item.append(term, description);
-  list.appendChild(item);
-  return true;
-}
-
-function safeHttpUrl(value) {
-  const url = text(value);
-  if (!url) return "";
-  try {
-    const parsedUrl = new URL(url);
-    return ["http:", "https:"].includes(parsedUrl.protocol)
-      ? parsedUrl.href
-      : "";
-  } catch {
-    return "";
-  }
-}
-
-function createSocialEntry(profile, index) {
-  const fields = document.createElement("dl");
-  fields.className = "entry-details";
-  addField(fields, "Username", profile.username);
-  addField(fields, "Description", profile.description);
-  addField(fields, "Profile ID", profile.profileId);
-  addField(fields, "Social media ID", profile.registeredSocialMediaId);
-  if (!fields.childElementCount) return null;
-
-  const entry = document.createElement("article");
-  entry.className = "story-entry";
-  const number = document.createElement("span");
-  number.className = "entry-index";
-  number.textContent = String(index + 1).padStart(2, "0");
-  entry.append(number, fields);
-  return entry;
-}
-
-function createGameEntry(profile, index) {
-  const fields = document.createElement("dl");
-  fields.className = "entry-details";
-  addField(fields, "Game", profile.gameName);
-  addField(fields, "Game ID", profile.gameId);
-  addField(fields, "Profile ID", profile.profileId);
-  const url = text(profile.url);
-  addField(fields, "Profile URL", url, safeHttpUrl(url));
-  if (!fields.childElementCount) return null;
-
-  const entry = document.createElement("article");
-  entry.className = "story-entry";
-  const number = document.createElement("span");
-  number.className = "entry-index";
-  number.textContent = String(index + 1).padStart(2, "0");
-  entry.append(number, fields);
-  return entry;
-}
-
-function renderList(sectionId, listId, profiles, createEntry) {
-  const section = document.getElementById(sectionId);
-  const list = document.getElementById(listId);
-  list.replaceChildren();
-
-  if (Array.isArray(profiles)) {
-    profiles.forEach((profile, index) => {
-      if (!profile || typeof profile !== "object") return;
-      const entry = createEntry(profile, index);
-      if (entry) list.appendChild(entry);
-    });
-  }
-
-  section.hidden = list.childElementCount === 0;
-}
-
+/** @param {import("../public-profile-data").PublicProfileData} data */
 function renderProfile(data) {
   if (!data || typeof data !== "object") return;
 
-  const userProfile = data.userProfile || {};
-  const username = text(userProfile.username);
-  const identity = document.getElementById("identity");
-  identity.hidden = !username;
-  document.getElementById("username").textContent = username;
-  document.getElementById("footer-name").textContent = username || "—";
+  const getValue = (path, scope = data) => {
+    const parts = path.split(".");
+    if (parts.length === 1) {
+      if (scope !== data) {
+        return scope && Object.prototype.hasOwnProperty.call(scope, path)
+          ? scope[path]
+          : undefined;
+      }
+      if (Object.prototype.hasOwnProperty.call(data, path)) {
+        return data[path];
+      }
+      if (data.userProfile && Object.prototype.hasOwnProperty.call(data.userProfile, path)) {
+        return data.userProfile[path];
+      }
+      return undefined;
+    }
 
-  const contactDetails = document.getElementById("contact-details");
-  contactDetails.replaceChildren();
-  addField(contactDetails, "Email", userProfile.email);
-  addField(contactDetails, "Phone", userProfile.phoneNumber);
-  document.getElementById("contact-section").hidden =
-    contactDetails.childElementCount === 0;
+    let value = data;
+    for (const part of parts) {
+      if (!value || typeof value !== "object") return undefined;
+      value = value[part];
+    }
+    return value;
+  };
 
-  renderList(
-    "social-section",
-    "social-profiles",
-    data.socialMediaProfiles,
-    createSocialEntry
-  );
-  renderList("game-section", "game-profiles", data.gameProfiles, createGameEntry);
+  const displayValue = (value) => typeof value === "string" ? value.trim() : "";
+  const bindElement = (element, scope, removeId = false) => {
+    const key = element.dataset.bind || element.id;
+    if (!key || element.dataset.bind === "none") return false;
+    const value = getValue(key, scope);
+    const content = displayValue(value);
+    const row = element.closest("[data-field-row]");
+    if (!content) {
+      if (row) row.hidden = true;
+      if (removeId) element.removeAttribute("id");
+      return false;
+    }
+
+    if (row) row.hidden = false;
+    if (key === "url" && /^https?:\/\//i.test(content)) {
+      try {
+        const url = new URL(content);
+        if (["http:", "https:"].includes(url.protocol)) {
+          const link = document.createElement("a");
+          link.href = url.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = content;
+          element.replaceChildren(link);
+        } else {
+          element.textContent = content;
+        }
+      } catch {
+        element.textContent = content;
+      }
+    } else {
+      element.textContent = content;
+    }
+
+    if (removeId) element.removeAttribute("id");
+    return true;
+  };
+
+  const repeatCounts = new Map();
+  document.querySelectorAll("[data-repeat]").forEach((container) => {
+    const template = container.querySelector(":scope > template");
+    if (!template) return;
+    container.querySelectorAll(":scope > [data-generated]").forEach((item) => item.remove());
+
+    const values = getValue(container.dataset.repeat);
+    if (!Array.isArray(values)) return;
+    let generatedCount = 0;
+    values.forEach((value) => {
+      if (!value || typeof value !== "object") return;
+      const fragment = template.content.cloneNode(true);
+      const fields = fragment.querySelectorAll("[id], [data-bind]");
+      let populated = 0;
+      fields.forEach((element) => {
+        if (bindElement(element, value, true)) populated += 1;
+      });
+      if (!populated) return;
+      fragment.querySelectorAll("[data-index]").forEach((element) => {
+        element.textContent = String(generatedCount + 1).padStart(2, "0");
+      });
+      const item = fragment.firstElementChild;
+      if (!item) return;
+      item.dataset.generated = "true";
+      container.appendChild(fragment);
+      generatedCount += 1;
+    });
+    repeatCounts.set(container.dataset.repeat, generatedCount);
+  });
+
+  document.querySelectorAll("[id], [data-bind]").forEach((element) => {
+    if (element.closest("template")) return;
+    bindElement(element, data);
+  });
+
+  document.querySelectorAll("[data-show-if]").forEach((element) => {
+    const paths = element.dataset.showIf.split(",").map((path) => path.trim());
+    element.hidden = !paths.some((path) => {
+      if (repeatCounts.has(path)) return repeatCounts.get(path) > 0;
+      const value = getValue(path);
+      if (Array.isArray(value)) return value.length > 0;
+      return Boolean(displayValue(value));
+    });
+  });
 }
 
 window.addEventListener("message", (event) => {

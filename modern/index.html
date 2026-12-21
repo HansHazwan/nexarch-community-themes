@@ -13,24 +13,49 @@
       <span class="status">ONLINE PROFILE</span>
     </nav>
 
-    <section id="identity" class="hero" hidden>
+    <section id="identity" class="hero" data-show-if="userProfile.username" hidden>
       <span class="eyebrow">PERSONAL SPACE</span>
       <h1 id="username"></h1>
     </section>
 
-    <section id="contact-section" class="card" hidden>
+    <section id="contact-section" class="card" data-show-if="userProfile.email,userProfile.phoneNumber" hidden>
       <h2>Contact</h2>
-      <dl id="contact-details" class="details"></dl>
+      <dl id="contact-details" class="details">
+        <div class="detail" data-field-row hidden><dt>Email</dt><dd id="email"></dd></div>
+        <div class="detail" data-field-row hidden><dt>Phone</dt><dd id="phoneNumber"></dd></div>
+      </dl>
     </section>
 
-    <section id="social-section" class="card" hidden>
+    <section id="social-section" class="card" data-show-if="socialMediaProfiles" hidden>
       <h2>Social Connections</h2>
-      <div id="social-profiles" class="items"></div>
+      <div id="social-profiles" class="items" data-repeat="socialMediaProfiles">
+        <template>
+          <article class="item-card">
+            <dl class="details">
+              <div class="detail" data-field-row hidden><dt>Username</dt><dd id="username"></dd></div>
+              <div class="detail" data-field-row hidden><dt>Description</dt><dd id="description"></dd></div>
+              <div class="detail" data-field-row hidden><dt>Profile ID</dt><dd id="profileId"></dd></div>
+              <div class="detail" data-field-row hidden><dt>Social media ID</dt><dd id="registeredSocialMediaId"></dd></div>
+            </dl>
+          </article>
+        </template>
+      </div>
     </section>
 
-    <section id="game-section" class="card" hidden>
+    <section id="game-section" class="card" data-show-if="gameProfiles" hidden>
       <h2>Gaming Identity</h2>
-      <div id="game-profiles" class="items"></div>
+      <div id="game-profiles" class="items" data-repeat="gameProfiles">
+        <template>
+          <article class="item-card">
+            <dl class="details">
+              <div class="detail" data-field-row hidden><dt>Game</dt><dd id="gameName"></dd></div>
+              <div class="detail" data-field-row hidden><dt>Game ID</dt><dd id="gameId"></dd></div>
+              <div class="detail" data-field-row hidden><dt>Profile ID</dt><dd id="profileId"></dd></div>
+              <div class="detail" data-field-row hidden><dt>Profile URL</dt><dd id="url"></dd></div>
+            </dl>
+          </article>
+        </template>
+      </div>
     </section>
 
     <footer>DESIGNED WITH NEXARCH</footer>
