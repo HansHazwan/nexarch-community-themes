@@ -1,4 +1,3 @@
-/** @param {import("../public-profile-data").PublicProfileData} data */
 function renderProfile(data) {
   if (!data || typeof data !== "object") return;
 
