@@ -1,8 +1,6 @@
 export interface PublicProfileData {
   userProfile?: {
     username?: string | null;
-    email?: string | null;
-    phoneNumber?: string | null;
   } | null;
   socialMediaProfiles?: Array<{
     username?: string | null;
